@@ -12,7 +12,7 @@ Google Scholar 프로필에서 논문 인용 데이터를 스크래핑하여 SVG
 
 ## 요구사항
 
-- Node.js 18 이상
+- Node.js 22.12 이상(22.x) 또는 24 이상
 - npm
 
 ## 설치
