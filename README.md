@@ -215,3 +215,7 @@ vercel --prod
 - Google Scholar에는 공식 API가 없으므로 HTML 스크래핑을 사용합니다. 과도한 요청 시 CAPTCHA나 rate-limit이 발생할 수 있습니다.
 - Vercel 서버리스 함수는 콜드 스타트 시 in-memory 캐시가 초기화됩니다. CDN Cache-Control 헤더(`s-maxage=86400`)로 대부분의 요청을 엣지에서 처리합니다.
 - SVG 배지는 GitHub Markdown에서 렌더링 가능한 순수 SVG 요소만 사용합니다 (`<foreignObject>`, JavaScript 미사용).
+
+## 라이선스
+
+직접 작성한 코드와 사용 설명에는 [MIT 라이선스](LICENSE)를 적용합니다. `data/`에 저장된 논문 정보와 인용 수, 외부 서비스에서 가져온 자료 및 제3자 라이브러리는 이 허가에 포함되지 않습니다. 각 자료의 권리와 이용 조건은 원 출처에서 확인하세요.
