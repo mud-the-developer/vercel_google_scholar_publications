@@ -106,6 +106,22 @@ describe('SVG Renderer - Property-Based Tests', () => {
 // --- Unit Tests ---
 
 describe('SVG Renderer - Unit Tests', () => {
+  it('escapes XML in titles and authors without leaking excluded rows', () => {
+    const paper: Paper = {
+      title: 'A <b>bold</b> & "quoted" paper',
+      authors: "O'Connor & <Co>",
+      citationCount: 5,
+      year: null,
+      scholarUrl: 'https://scholar.google.com/1',
+    };
+    const svg = renderSVG([paper, { ...paper, title: 'Excluded paper' }], { maxPapers: 1 });
+
+    expect(svg).toContain('A &lt;b&gt;bold&lt;/b&gt; &amp; &quot;quoted&quot; paper');
+    expect(svg).toContain('O&apos;Connor &amp; &lt;Co&gt;');
+    expect(svg).toContain('N/A');
+    expect(svg).not.toContain('Excluded paper');
+  });
+
   /**
    * **Validates: Requirements 3.5**
    * WHEN the count parameter exceeds the number of available papers,
