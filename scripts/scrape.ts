@@ -4,11 +4,10 @@
  * 사용법: npx tsx scripts/scrape.ts <scholar_id>
  * 예시:   npx tsx scripts/scrape.ts -Uiul2AAAAAJ
  */
-import { loadFallbackData } from '../lib/fallback';
+import { loadFallbackData, saveFallbackData } from '../lib/fallback';
+import { isScholarId, invalidScholarId } from '../lib/scholar-id';
 import { scrapeScholarProfile } from '../lib/scraper';
 import type { Paper } from '../lib/types';
-import { writeFileSync, mkdirSync } from 'fs';
-import { join } from 'path';
 
 async function fetchSerpApi(
   params: Record<string, string>,
@@ -69,6 +68,11 @@ async function main() {
     process.exit(1);
   }
 
+  if (!isScholarId(scholarId)) {
+    console.error(invalidScholarId.error);
+    process.exit(1);
+  }
+
   console.log(`Scraping scholar profile: ${scholarId}...`);
   let papers: Paper[];
 
@@ -90,11 +94,7 @@ async function main() {
     process.exit(1);
   }
 
-  const dataDir = join(process.cwd(), 'data');
-  mkdirSync(dataDir, { recursive: true });
-
-  const filePath = join(dataDir, `${scholarId}.json`);
-  writeFileSync(filePath, JSON.stringify(papers, null, 2));
+  const filePath = saveFallbackData(scholarId, papers);
   console.log(`Saved ${papers.length} papers to ${filePath}`);
 }
 

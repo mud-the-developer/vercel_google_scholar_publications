@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { CitationCache } from '../../../lib/cache';
 import { scrapeScholarProfile } from '../../../lib/scraper';
 import { loadFallbackData } from '../../../lib/fallback';
+import { isScholarId, invalidScholarId } from '../../../lib/scholar-id';
 import { renderSVG } from '../../../lib/svg-renderer';
 
 const cache = new CitationCache();
@@ -16,6 +17,8 @@ export async function GET(request: NextRequest): Promise<Response> {
       { status: 400 }
     );
   }
+
+  if (!isScholarId(scholarId)) return Response.json(invalidScholarId, { status: 400 });
 
   const count = Math.max(1, parseInt(searchParams.get('count') ?? '5', 10) || 5);
 

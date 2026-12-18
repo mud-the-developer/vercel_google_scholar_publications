@@ -61,6 +61,13 @@ describe('Badge API Route (/api/badge)', () => {
     expect(body.error).toBe('scholar_id parameter is required');
   });
 
+  it('rejects path components before scraping', async () => {
+    const res = await GET(badgeUrl('scholar_id=group%2Fuser'));
+    expect(res.status).toBe(400);
+    expect(await res.json()).toMatchObject({ errorType: 'INVALID_PROFILE' });
+    expect(mockScrape).not.toHaveBeenCalled();
+  });
+
   it('returns Content-Type image/svg+xml on success', async () => {
     mockScrape.mockResolvedValue({ success: true, papers: MOCK_PAPERS });
 
@@ -109,6 +116,13 @@ describe('Widget API Route (/api/widget)', () => {
 
     const body = await res.json();
     expect(body.error).toBe('scholar_id parameter is required');
+  });
+
+  it('rejects trailing whitespace before scraping', async () => {
+    const res = await GET(widgetUrl('scholar_id=test123%0A'));
+    expect(res.status).toBe(400);
+    expect(await res.json()).toMatchObject({ errorType: 'INVALID_PROFILE' });
+    expect(mockScrape).not.toHaveBeenCalled();
   });
 
   it('returns Content-Type text/html on success', async () => {

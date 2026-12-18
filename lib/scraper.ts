@@ -1,4 +1,5 @@
 import * as cheerio from 'cheerio';
+import { isScholarId, invalidScholarId } from './scholar-id';
 import type { Paper, ScraperResponse } from './types';
 
 const SCHOLAR_BASE_URL = 'https://scholar.google.com';
@@ -85,6 +86,7 @@ export function parseScholarHTML(html: string): ScraperResponse {
  * Fetches the profile page sorted by citation count and parses the HTML.
  */
 export async function scrapeScholarProfile(scholarId: string): Promise<ScraperResponse> {
+  if (!isScholarId(scholarId)) return { success: false, ...invalidScholarId };
   const url = `${PROFILE_URL}?user=${encodeURIComponent(scholarId)}&sortby=citedby`;
 
   let response: Response;

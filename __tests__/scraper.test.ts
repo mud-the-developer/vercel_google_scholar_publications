@@ -146,6 +146,20 @@ describe('parseScholarHTML', () => {
 });
 
 describe('scrapeScholarProfile', () => {
+  it('rejects overlong IDs without contacting Scholar', async () => {
+    const fetch = vi.fn();
+    vi.stubGlobal('fetch', fetch);
+    try {
+      expect(await scrapeScholarProfile('a'.repeat(65))).toMatchObject({
+        success: false,
+        errorType: 'INVALID_PROFILE',
+      });
+      expect(fetch).not.toHaveBeenCalled();
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
+
   it('returns NETWORK_ERROR when fetch throws', async () => {
     vi.stubGlobal('fetch', vi.fn().mockRejectedValue(new Error('Connection refused')));
 

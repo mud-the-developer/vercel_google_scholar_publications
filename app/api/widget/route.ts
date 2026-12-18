@@ -2,6 +2,7 @@ import { NextRequest } from 'next/server';
 import { CitationCache } from '../../../lib/cache';
 import { scrapeScholarProfile } from '../../../lib/scraper';
 import { loadFallbackData } from '../../../lib/fallback';
+import { isScholarId, invalidScholarId } from '../../../lib/scholar-id';
 import { renderWidget } from '../../../lib/widget-renderer';
 
 const cache = new CitationCache();
@@ -16,6 +17,8 @@ export async function GET(request: NextRequest): Promise<Response> {
       { status: 400 }
     );
   }
+
+  if (!isScholarId(scholarId)) return Response.json(invalidScholarId, { status: 400 });
 
   const style = searchParams.get('style') ?? 'default';
   const defaultCount = style === 'portfolio' ? 3 : 5;
